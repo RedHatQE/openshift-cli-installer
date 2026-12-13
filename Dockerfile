@@ -56,10 +56,10 @@ ENV UV_PYTHON=python3.13
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_NO_SYNC=1
 ENV APP_DIR=/openshift-cli-installer
-ENV UV_CACHE_DIR=${APP_DIR}/.cache
+ENV UV_CACHE_DIR=/var/cache/uv
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/bin/
 RUN uv sync
-RUN chgrp -R 0 ${APP_DIR}/.cache && \
-  chmod -R g=u ${APP_DIR}/.cache
+RUN chgrp -R 0 ${UV_CACHE_DIR} && \
+  chmod -R g=u ${UV_CACHE_DIR}
 ENTRYPOINT ["uv", "run", "openshift_cli_installer/cli.py"]
