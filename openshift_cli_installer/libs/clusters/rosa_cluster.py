@@ -237,7 +237,7 @@ class RosaCluster(OcmCluster):
             self.set_cluster_auth(idp_user=idp_user, idp_password=idp_password)
             self.logger.success(f"{self.log_prefix}: Cluster created successfully")
 
-        except Exception as ex:  # noqa: BLE001
+        except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
             self.logger.error(
                 f"{self.log_prefix}: Failed to run cluster create\n{ex}",
             )
@@ -269,7 +269,7 @@ class RosaCluster(OcmCluster):
             self.cluster_object.wait_for_cluster_deletion(wait_timeout=self.timeout_watch.remaining_time())
             self.remove_leftovers(out=res.get("out", ""))
 
-        except Exception as ex:  # noqa: BLE001
+        except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
             should_raise = True
             exception = ex
 
@@ -345,7 +345,7 @@ class RosaCluster(OcmCluster):
                     ocm_client=self.ocm_client,
                     aws_region=aws_region,
                 )
-            except Exception as ex:  # noqa: BLE001
+            except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
                 rosa_command_success = False
                 self.logger.error(f"{self.log_prefix}: Failed to create IDP\n{ex}")
                 break
@@ -362,7 +362,7 @@ class RosaCluster(OcmCluster):
                     if sampler and idp_user in sampler.instance.users:
                         break
 
-            except Exception as ex:  # noqa: BLE001
+            except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
                 self.logger.error(f"{self.log_prefix}: {idp_user} is not part of cluster-admins\n{ex}")
 
         return idp_user, idp_password

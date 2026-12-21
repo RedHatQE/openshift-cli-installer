@@ -192,7 +192,7 @@ class IpiCluster(OCPCluster):
             self.add_cluster_info_to_cluster_object()
             self.logger.success(f"{self.log_prefix}: Cluster created successfully")
 
-        except Exception as ex:  # noqa: BLE001
+        except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
             _rollback_on_error(_ex=ex)
 
         if self.user_input.s3_bucket_name:
