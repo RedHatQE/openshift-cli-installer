@@ -50,7 +50,7 @@ class OcmCluster(OCPCluster):
                 f"{(datetime.now(tz=UTC) + timedelta(seconds=_expiration_time)).isoformat()}"
             )
 
-    @cache  # noqa: B019
+    @cache  # ruff: ignore[cached-instance-method]
     def get_osd_versions(self) -> None:
         updated_versions_dict: dict[str, dict[str, list[str]]] = {}
         for channel, versions in (
