@@ -215,7 +215,7 @@ class OCPCluster:
 
         _cluster_data_yaml_file = os.path.join(self.cluster_info["cluster-dir"], CLUSTER_DATA_YAML_FILENAME)
         self.logger.info(f"{self.log_prefix}: Writing cluster data to {_cluster_data_yaml_file}")
-        with open(_cluster_data_yaml_file, "w") as fd:
+        with open(_cluster_data_yaml_file, "w", encoding="utf-8") as fd:
             fd.write(yaml.dump(_cluster_data))
 
     def collect_must_gather(self) -> None:
@@ -287,7 +287,7 @@ class OCPCluster:
         auth_path = self.cluster_info["auth-path"]
         Path(auth_path).mkdir(parents=True, exist_ok=True)
 
-        with open(os.path.join(auth_path, "kubeconfig"), "w") as fd:
+        with open(os.path.join(auth_path, "kubeconfig"), "w", encoding="utf-8") as fd:
             fd.write(yaml.dump(self.cluster_object.kubeconfig))
 
         # Hypershift clusters don't expose kubeadmin credentials via OCM.
@@ -295,14 +295,14 @@ class OCPCluster:
         if self.cluster_info["platform"] == HYPERSHIFT_STR:
             self.logger.info(f"{self.log_prefix}: {HYPERSHIFT_STR} cluster detected, skipping kubeadmin-password file.")
         else:
-            with open(os.path.join(auth_path, "kubeadmin-password"), "w") as fd:
+            with open(os.path.join(auth_path, "kubeadmin-password"), "w", encoding="utf-8") as fd:
                 fd.write(self.cluster_object.kubeadmin_password)
 
         if idp_user and idp_password:
-            with open(os.path.join(auth_path, f"{idp_user}-password"), "w") as fd:
+            with open(os.path.join(auth_path, f"{idp_user}-password"), "w", encoding="utf-8") as fd:
                 fd.write(idp_password)
 
-            with open(os.path.join(auth_path, "api.login"), "w") as fd:
+            with open(os.path.join(auth_path, "api.login"), "w", encoding="utf-8") as fd:
                 fd.write(
                     f"oc login {self.ocp_client.configuration.host} -u {idp_user} -p {idp_password} "
                     "--insecure-skip-tls-verify=true"

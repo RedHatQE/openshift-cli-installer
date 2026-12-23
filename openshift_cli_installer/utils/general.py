@@ -78,15 +78,15 @@ def generate_unified_pull_secret(registry_config_file: str, docker_config_file: 
 
 
 def get_pull_secret_data(registry_config_file: str) -> dict[str, Any]:
-    with open(registry_config_file) as fd:
+    with open(registry_config_file, encoding="utf-8") as fd:
         return json.load(fd)
 
 
 def get_local_ssh_key(ssh_key_file: str) -> str:
-    with open(ssh_key_file) as fd:
+    with open(ssh_key_file, encoding="utf-8") as fd:
         return fd.read().strip()
 
 
 def get_dict_from_json(gcp_service_account_file: str) -> dict[str, Any]:
-    with open(gcp_service_account_file) as fd:
+    with open(gcp_service_account_file, encoding="utf-8") as fd:
         return json.loads(fd.read())

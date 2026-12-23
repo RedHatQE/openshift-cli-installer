@@ -118,7 +118,7 @@ class IpiCluster(OCPCluster):
 
         cluster_install_config = get_install_config_j2_template(jinja_dict=terraform_parameters, platform=self.platform)
 
-        with open(os.path.join(self.cluster_info["cluster-dir"], "install-config.yaml"), "w") as fd:
+        with open(os.path.join(self.cluster_info["cluster-dir"], "install-config.yaml"), "w", encoding="utf-8") as fd:
             fd.write(yaml.dump(cluster_install_config))
 
     @contextmanager

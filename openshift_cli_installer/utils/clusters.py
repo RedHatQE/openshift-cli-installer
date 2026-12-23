@@ -40,7 +40,7 @@ def clusters_from_directories(directories: list[str]) -> list[dict[str, Any]]:
         for root, dirs, files in os.walk(directory):
             for _file in files:
                 if _file == CLUSTER_DATA_YAML_FILENAME:
-                    with open(os.path.join(root, _file)) as fd:
+                    with open(os.path.join(root, _file), encoding="utf-8") as fd:
                         _data = yaml.safe_load(fd)
 
                     _data["cluster_info"]["cluster-dir"] = root
